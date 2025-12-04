@@ -1,0 +1,45 @@
+### Register a new user
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123",
+  "role_id": 1
+}
+
+### Login
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+### List roles (requires authentication)
+GET http://localhost:8080/roles
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Create a new role (requires MANAGE_ROLES permission)
+POST http://localhost:8080/roles
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+{
+  "name": "moderator",
+  "permission_mask": 31
+}
+
+### Update user features (requires EDIT_USER permission)
+PUT http://localhost:8080/users/1/features
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+{
+  "feature_mask": 15
+}
+
+### Access protected reports (requires VIEW_REPORTS permission)
+GET http://localhost:8080/reports
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
